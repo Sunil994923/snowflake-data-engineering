@@ -103,7 +103,7 @@ def main() -> None:
         events.append(event)
     path = DATA / "events" / "clickstream_2026_06.json"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("".join(json.dumps(e) + "\n" for e in events), encoding="utf-8")
+    path.write_text("".join(json.dumps(e) + "\n" for e in events), encoding="utf-8", newline="\n")
     print(f"{path.relative_to(DATA.parent)}: {len(events)} events")
 
 
