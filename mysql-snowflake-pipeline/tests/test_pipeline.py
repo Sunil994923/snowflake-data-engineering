@@ -58,7 +58,7 @@ def test_quality_checks_catch_bad_source_data(tmp_path, monkeypatch):
     bad = tmp_path / "raw"
     shutil.copytree(DATA, bad)
     with (bad / "order_items.csv").open("a", newline="", encoding="utf-8") as fh:
-        writer = csv.writer(fh)
+        writer = csv.writer(fh, lineterminator="\n")
         # Negative quantity on a real order, and a line pointing at an order that doesn't exist.
         extracted = "2026-10-01 00:00:00"
         writer.writerow([90001, 1, 1, -2, "10.00", "00000000-0000-0000-0000-000000000001", extracted])
