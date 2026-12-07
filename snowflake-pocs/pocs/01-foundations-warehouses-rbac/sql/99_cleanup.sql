@@ -1,0 +1,17 @@
+-- =============================================================================
+-- POC 01 · Cleanup — removes EVERYTHING the lab created. Run only when you are done with all POCs.
+-- =============================================================================
+USE ROLE ACCOUNTADMIN;
+DROP DATABASE IF EXISTS SNOWMART;
+DROP DATABASE IF EXISTS SNOWMART_DEV;                 -- clone from POC 05, if created
+DROP WAREHOUSE IF EXISTS SNOWMART_LOAD_WH;
+DROP WAREHOUSE IF EXISTS SNOWMART_TRANSFORM_WH;
+DROP WAREHOUSE IF EXISTS SNOWMART_ANALYTICS_WH;
+DROP RESOURCE MONITOR IF EXISTS SNOWMART_MONITOR;
+
+USE ROLE SECURITYADMIN;
+DROP ROLE IF EXISTS ANALYST_NORTH;                    -- from POC 06
+DROP ROLE IF EXISTS ANALYST_SOUTH;                    -- from POC 06
+DROP ROLE IF EXISTS SNOWMART_ANALYST;
+DROP ROLE IF EXISTS SNOWMART_ENGINEER;
+DROP ROLE IF EXISTS SNOWMART_ADMIN;
