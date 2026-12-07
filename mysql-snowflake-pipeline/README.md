@@ -1,6 +1,6 @@
 # mysql-snowflake-pipeline
 
-[![CI](https://github.com/Sunil994923/mysql-snowflake-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/Sunil994923/mysql-snowflake-pipeline/actions/workflows/ci.yml)
+[![CI](https://github.com/Sunil994923/snowflake-data-engineering/actions/workflows/mysql-snowflake-pipeline.yml/badge.svg)](https://github.com/Sunil994923/snowflake-data-engineering/actions/workflows/mysql-snowflake-pipeline.yml)
 ![Airbyte](https://img.shields.io/badge/Airbyte-CDC-615EFF?style=flat-square&logo=airbyte&logoColor=white)
 ![Snowflake](https://img.shields.io/badge/Snowflake-warehouse-29B5E8?style=flat-square&logo=snowflake&logoColor=white)
 ![dbt](https://img.shields.io/badge/dbt-1.12-FF694B?style=flat-square&logo=dbt&logoColor=white)
