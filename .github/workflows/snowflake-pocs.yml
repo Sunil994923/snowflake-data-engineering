@@ -1,0 +1,42 @@
+# Root copy of snowflake-pocs/.github/workflows/ci.yml (consolidated repository).
+# Runs only when snowflake-pocs/ or this file changes. The original file is kept unchanged.
+name: snowflake-pocs CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'snowflake-pocs/**'
+      - '.github/workflows/snowflake-pocs.yml'
+  pull_request:
+    paths:
+      - 'snowflake-pocs/**'
+      - '.github/workflows/snowflake-pocs.yml'
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: snowflake-pocs
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install duckdb sqlfluff
+
+      - name: SQL scripts parse (Snowflake dialect) and Markdown links resolve
+        run: python scripts/check_repo.py
+
+      - name: Sample data is reproducible
+        run: |
+          python scripts/generate_data.py
+          git diff --exit-code -- data/
+
+      - name: Expected outputs compute
+        run: python scripts/expected_outputs.py >> "$GITHUB_STEP_SUMMARY"
