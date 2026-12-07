@@ -1,0 +1,22 @@
+# No credentials live in this file: everything comes from environment variables.
+orders_analytics:
+  target: "{{ env_var('DBT_TARGET', 'dev') }}"
+  outputs:
+    # Local / CI: DuckDB file populated by `python -m pipeline.load_raw`
+    dev:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', '../warehouse.duckdb') }}"
+      threads: 4
+
+    # Production: Snowflake RAW schema populated by Airbyte (see snowflake/setup.sql)
+    prod:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', '') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', '') }}"
+      authenticator: snowflake_jwt
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH', '') }}"
+      role: TRANSFORMER
+      warehouse: TRANSFORM_WH
+      database: ORDERS_DB
+      schema: ANALYTICS
+      threads: 8
