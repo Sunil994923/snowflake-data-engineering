@@ -1,2 +1,0 @@
--r requirements.txt
-dbt-snowflake~=1.12.0
